@@ -11,6 +11,12 @@ pinned: false
 
 # 🎬 Cinema-AI — Tool-Calling Film Asistanı + Custom Chat Template
 
+[![Hugging Face Space](https://img.shields.io/badge/🤗%20Hugging%20Face-Canlı%20Demo-yellow)](https://huggingface.co/spaces/berkcangumusisik/cinema-ai)
+[![GitHub](https://img.shields.io/badge/GitHub-Kaynak%20Kod-181717?logo=github)](https://github.com/berkcangumusisik/cinema-ai)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Gradio](https://img.shields.io/badge/Gradio-5.x-FF7C00)
+![Tests](https://img.shields.io/badge/tests-14%20passed-brightgreen)
+
 Bu depo iki ana bileşeni **tek proje içinde** birleştirir:
 
 1. **Custom Chat Template (Jinja2):** `system` / `user` / `assistant` rollerini
@@ -20,7 +26,8 @@ Bu depo iki ana bileşeni **tek proje içinde** birleştirir:
    veritabanına tool-call ile erişip **hem okuduğu hem yazdığı**, halüsinasyon
    engelli bir film öneri & izleme listesi asistanı.
 
-> **Canlı Demo (Hugging Face Space):** `<!-- BURAYA SPACE LİNKİNİZİ EKLEYİN -->`
+> ### 🔴 Canlı Demo → **[huggingface.co/spaces/berkcangumusisik/cinema-ai](https://huggingface.co/spaces/berkcangumusisik/cinema-ai)**
+> API anahtarı olmadan da çalışır (yerel mock model); Groq anahtarı eklenince gerçek LLM devreye girer.
 
 ---
 
@@ -195,7 +202,7 @@ Aşağıdaki çıktı `python scripts/demo_cli.py --offline` ile üretilmiştir
 🛠  ARKA PLAN (tetiklenen tool-call'lar):
    [1] 🔧 TOOL-CALL: search_movies({"query": "Uzaylı Kediler 7"})
        ↩︎  SONUÇ: {"count": 0, "movies": []}
-🎬 CINEMA-AI: Veritabanımızda böyle bir film bulamadım. (uydurma yapılmaz)
+🎬 CINEMA-AI: Bu tarife uyan bir şey çıkmadı. (uydurma yapılmaz)
 ```
 
 > 📸 **Belgeleme için:** Yukarıdaki komutu kendi makinenizde çalıştırıp
@@ -221,13 +228,24 @@ assistant tool-call → tool response → assistant final) ile render eder.
 
 ---
 
-## 🚀 Hugging Face Space'e Kurulum (adım adım)
+## 🚀 Hugging Face Space Dağıtımı
 
-1. [huggingface.co/new-space](https://huggingface.co/new-space) → **SDK: Gradio**.
-2. Bu depodaki dosyaları Space'e yükleyin (veya GitHub reposunu bağlayın).
-3. Space → **Settings → Variables and secrets → New secret**:
-   `LLM_API_KEY = <Groq anahtarınız>`.
-4. Space otomatik derlenir; `app.py` çalışır. Demo linkini yukarıdaki placeholder'a ekleyin.
+Proje canlıda: **[huggingface.co/spaces/berkcangumusisik/cinema-ai](https://huggingface.co/spaces/berkcangumusisik/cinema-ai)**
+
+Space, README frontmatter'ından (`sdk: gradio`, `app_file: app.py`) otomatik
+yapılandırılır. Kendi kopyanı yayınlamak için:
+
+```bash
+# 1) HF'te yeni bir Gradio Space aç (huggingface.co/new-space)
+# 2) Bu repoyu Space'e remote olarak ekle ve gönder:
+git remote add space https://huggingface.co/spaces/<KULLANICI>/cinema-ai
+git push space main
+# Parola sorulunca HF "Write" token'ını gir: https://huggingface.co/settings/tokens
+```
+
+- Space **secret olmadan** açılır ve mock modda çalışır.
+- Gerçek LLM için: Space → **Settings → Variables and secrets** →
+  `LLM_API_KEY = <Groq anahtarın>` ekle; arayüzdeki rozet otomatik güncellenir.
 
 ---
 
